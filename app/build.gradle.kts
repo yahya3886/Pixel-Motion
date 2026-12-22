@@ -2,6 +2,9 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
+
+val ciBuildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+
 android {
     namespace = "dev.pixelmotion"
     compileSdk = 36
@@ -9,8 +12,8 @@ android {
         applicationId = "dev.pixelmotion"
         minSdk = 36
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-probe"
+        versionCode = ciBuildNumber
+        versionName = "1.0.$ciBuildNumber"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -18,6 +21,7 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 }
+
 dependencies {
     compileOnly("io.github.libxposed:api:102.0.0")
     implementation("androidx.core:core-ktx:1.16.0")
